@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Protocolos, Medios y Tecnologias de Transmision (Informe II)</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="container" role="document" aria-label="Informe Teleprocesos">
+    <header class="topline" role="banner">
+      <div class="person" aria-label="Datos personales">
+        <b>Victor Jerez</b>
+        Cédula: V28001871
+      </div>
+      <div class="date" aria-label="Fecha del documento">
+        14 de Noviembre de 2025
+      </div>
+    </header>
+
+    <div class="title-wrap" role="heading" aria-level="1">
+      <h1 class="title">Protocolos, Medios y Tecnologias de Transmision (Informe II)</h1>
+      <p class="subtitle">Resumen técnico: Web Sockets, MQTT y comunicación en tiempo real</p>
+    </div>
+
+    <div class="main">
+      <nav class="toc" aria-label="Índice del documento">
+        <h2>Índice</h2>
+        <ul id="toc-list">
+          <!-- Ítems generados dinámicamente por JS -->
+        </ul>
+        <hr style="border:none;border-top:1px solid var(--border);margin:10px 0;">
+        <small style="color:var(--muted);">Haz clic para navegar dentro del documento</small>
+      </nav>
+
+      <article class="content" role="main">
+        <!-- Secciones con ids para anclaje -->
+        <section id="websockets" class="block">
+          <h3>Web Sockets</h3>
+          <p>WebSocket es un protocolo que establece una conexión TCP persistente entre un cliente y un servidor, iniciada por un handshake HTTP. Tras el handshake, la conexión permanece abierta y permite la comunicación bidireccional en tiempo real sin la sobrecarga de pedidos HTTP repetidos.</p>
+          <p>Es especialmente útil en aplicaciones web que requieren baja latencia y actualización continua, como chats, dashboards en vivo y ciertas formas de juegos en navegador.</p>
+        </section>
+
+        <section id="mqtt" class="block">
+          <h3>MQTT</h3>
+          <p>MQTT (Message Queuing Telemetry Transport) es un protocolo ligero de mensajería basado en el patrón publish/subscribe. Está diseñado para dispositivos con recursos limitados y redes inestables, usando un broker central que enruta mensajes desde publicadores a suscriptores según topics.</p>
+          <p>Proporciona niveles de Calidad de Servicio (QoS) configurables, mensajes retenidos y mecanismos como Last Will para gestionar desconexiones inesperadas, lo que lo hace ideal para IoT y telemetría.</p>
+        </section>
+
+        <section id="tiempo-real" class="block">
+          <h3>Comunicación en tiempo real</h3>
+          <p>La comunicación en tiempo real agrupa técnicas y protocolos para intercambiar datos con latencia mínima. Incluye WebSocket para conexiones full-duplex, protocolos pub/sub como MQTT para desacoplar productores y consumidores, y tecnologías especializadas como WebRTC para audio y video P2P.</p>
+        </section>
+
+        <section id="arquitectura" class="block">
+          <h3>Arquitectura y componentes principales</h3>
+          <p>WebSocket: cliente (navegador o app) y servidor WebSocket que manejan frames de texto o binarios sobre una conexión TCP persistente.</p>
+          <p>MQTT: actores principales son Publisher (publicador), Subscriber (suscriptor) y Broker (intermediario). El broker gestiona suscripciones, entrega y QoS.</p>
+        </section>
+
+        <section id="comparacion" class="block">
+          <h3>Comparación práctica</h3>
+          <p>Comparativa resumida entre WebSocket y MQTT en atributos relevantes para sistemas de teleprocesos.</p>
+          <table class="comp-table" summary="Comparación de atributos entre WebSocket y MQTT">
+            <thead>
+              <tr>
+                <th>Atributo</th>
+                <th>WebSocket</th>
+                <th>MQTT</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Modelo</td><td>Cliente-servidor full-duplex</td><td>Publish/Subscribe con broker</td></tr>
+              <tr><td>Orientado a</td><td>Aplicaciones web en tiempo real</td><td>IoT y telemetría; dispositivos ligeros</td></tr>
+              <tr><td>Overhead</td><td>Bajo tras handshake</td><td>Muy bajo; optimizado para eficiencia</td></tr>
+              <tr><td>Escalabilidad</td><td>Escalable con infra y balanceo</td><td>Escalable vía brokers y clustering</td></tr>
+              <tr><td>QoS</td><td>No nativo; implementar en app</td><td>QoS nativo (0,1,2)</td></tr>
+              <tr><td>Conexión desde navegador</td><td>Directa (API WebSocket)</td><td>Generalmente por MQTT over WebSocket</td></tr>
+              <tr><td>Casos típicos</td><td>Chats, dashboards, juegos</td><td>Sensores, telemetría, control remoto</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="ventajas-limitaciones" class="block">
+          <h3>Ventajas y limitaciones</h3>
+          <p><strong>WebSocket — Ventajas:</strong> comunicación bidireccional inmediata; integración directa en navegadores; adecuado para interfaces ricas en tiempo real.</p>
+          <p><strong>WebSocket — Limitaciones:</strong> carece de QoS nativo, persistencia y reenvío automáticos; requiere diseño de mensajería y arquitectura para escalado.</p>
+          <p><strong>MQTT — Ventajas:</strong> ligero, eficiente en ancho de banda y consumo; QoS y retención nativos; desacople entre productores y consumidores.</p>
+          <p><strong>MQTT — Limitaciones:</strong> depende de un broker central; no está pensado para streaming multimedia sin capas adicionales; requiere diseño cuidadoso de topics.</p>
+        </section>
+
+        <section id="seguridad" class="block">
+          <h3>Seguridad y buenas prácticas</h3>
+          <p>Usar TLS para cifrado de la conexión (wss:// para WebSocket, mqtts para MQTT). Implementar autenticación (tokens, certificados) y autorización (ACLs por topic). Validar y sanitizar mensajes en el servidor; controlar mensajes retenidos y configurar QoS apropiado.</p>
+          <p>Para escalado y alta disponibilidad emplear clusters de brokers, balanceo con sesiones persistentes y mecanismos de reconexión y keepalive bien configurados.</p>
+        </section>
+
+        <section id="casos-uso" class="block">
+          <h3>Ejemplos de uso y casos de estudio</h3>
+          <p>Telemetría: sensores publican por MQTT a un broker; backends procesan y almacenan datos; dashboards web pueden conectarse mediante MQTT-over-WebSocket para visualización en tiempo real.</p>
+          <p>Control remoto: comandos confiables usando QoS 1 o 2 en MQTT; estados y feedback enviados en tiempo real; para integración web combinar WebSocket en frontend y MQTT en capa de dispositivos.</p>
+          <p>SCADA y monitoreo: selección de protocolo según latencia, fiabilidad y requisitos de seguridad; combinaciones híbridas son comunes.</p>
+        </section>
+
+        <section id="codigo" class="block">
+          <h3>Ejemplo mínimo de código</h3>
+          <p>Cliente WebSocket (JavaScript) — ejemplo mínimo de conexión y recepción de mensajes.</p>
+          <pre class="code" aria-label="Código WebSocket">
+const ws = new WebSocket('wss://tu-servidor.com/socket');
+ws.onopen = () => ws.send(JSON.stringify({type: 'hello'}));
+ws.onmessage = e => console.log('mensaje:', e.data);
+ws.onclose = () => console.log('conexión cerrada');
+          </pre>
+
+          <p>MQTT en navegador usando MQTT over WebSocket (PahoJS) — ejemplo de conexión, suscripción y recepción.</p>
+          <pre class="code" aria-label="Código MQTT">
+const client = new Paho.MQTT.Client('broker.example.com', 8083, 'clientId-1234');
+client.connect({
+  onSuccess: () => {
+    client.subscribe('sensores/temp');
+    console.log('conectado al broker');
+  }
+});
+client.onMessageArrived = msg => {
+  console.log(msg.destinationName, msg.payloadString);
+};
+          </pre>
+        </section>
+
+        <footer>
+          UNEFA 2025. Teleprocesos
+        </footer>
+      </article>
+    </div>
+  </div>
+
+  <script src="./scripts.js"> </script>
+</body>
+</html>
